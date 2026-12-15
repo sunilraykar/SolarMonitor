@@ -1,4 +1,4 @@
-import {useMemo,useState} from "react";
+import {useMemo,useState,type ReactNode} from "react";
 import {Activity,AlertCircle,ArrowDownRight,ArrowUpRight,BatteryCharging,Bell,CalendarClock,ChevronDown,Clock3,Command,Gauge,Home,Info,Layers3,Monitor,RefreshCw,Settings2,ShieldCheck,Sun,TowerControl,Zap} from "lucide-react";
 import {groups,parameters,type ParameterGroup} from "./data/parameters";
 type Page="dashboard"|"settings"|"history"|"devices";
@@ -7,7 +7,7 @@ function Sidebar({page,setPage}:{page:Page;setPage:(p:Page)=>void}){const links=
 function Topbar({title}:{title:string}){return <header className="topbar"><h1>{title}</h1><div className="user"><Bell size={18}/><b>SR</b> Sunil Raykar <ChevronDown size={14}/></div></header>}
 function DeviceBar(){return <div className="devicebar card"><div className="deviceicon"><Activity/></div><div><b>Solar Inverter · {device.pn}</b><small>SN: {device.sn}　·　DevCode: {device.code}　·　DevAddr: {device.addr}</small></div><span className="pending">● API connection pending</span><small>Sample data · Not live</small></div>}
 function Metric({label,value,unit,Icon,tone}:{label:string;value:string;unit:string;Icon:any;tone:string}){return <div className="metric"><span className={"metric-icon "+tone}><Icon size={19}/></span><div><label>{label}</label><strong>{value}<small>{unit}</small></strong></div></div>}
-function Section({title,Icon,tone,children}:{title:string;Icon:any;tone:string;children:React.ReactNode}){return <section className={"card section "+tone}><header><Icon size={19}/><h2>{title}</h2><small>Sample values</small></header><div className="metrics">{children}</div></section>}
+function Section({title,Icon,tone,children}:{title:string;Icon:any;tone:string;children:ReactNode}){return <section className={"card section "+tone}><header><Icon size={19}/><h2>{title}</h2><small>Sample values</small></header><div className="metrics">{children}</div></section>}
 function InfoRow({label,value}:{label:string;value:string}){return <div className="inforow"><span>{label}</span><b>{value}</b></div>}
 function Dashboard(){return <div className="content"><DeviceBar/><div className="dashgrid"><div className="sections">
 <Section title="Battery Parameters" Icon={BatteryCharging} tone="battery"><Metric label="Battery voltage" value="54.0" unit="V" Icon={BatteryCharging} tone="green"/><Metric label="Battery capacity" value="—" unit="%" Icon={Gauge} tone="green"/><Metric label="Charging current" value="1" unit="A" Icon={ArrowDownRight} tone="green"/><Metric label="Discharging current" value="0" unit="A" Icon={ArrowUpRight} tone="green"/></Section>
