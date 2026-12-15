@@ -1,6 +1,7 @@
 export type ParameterGroup="Battery Configuration"|"Power Priority"|"Grid Configuration"|"AC Charger Schedule"|"AC Output Schedule"|"System (Date & Time)";
 export interface DeviceParameter{id:string;name:string;group:ParameterGroup;readValue:string;unit?:string;writeTested:boolean;lastSubmittedValue?:string;apiValidation?:"accepted"|"rejected";deviceVerified:false}
 export const parameters:DeviceParameter[]=[
+{id:"bse_input_voltage_range",name:"Input voltage range",group:"Grid Configuration",readValue:"UPS",writeTested:false,deviceVerified:false},
 {id:"bat_battery_type",name:"Battery type",group:"Battery Configuration",readValue:"User",writeTested:false,deviceVerified:false},
 {id:"bat_max_charging_current",name:"Maximum charging current",group:"Battery Configuration",readValue:"10",unit:"A",writeTested:true,lastSubmittedValue:"020",apiValidation:"accepted",deviceVerified:false},
 {id:"bat_ac_charging_current",name:"Maximum AC charging current",group:"Battery Configuration",readValue:"2",unit:"A",writeTested:true,lastSubmittedValue:"002",apiValidation:"accepted",deviceVerified:false},
